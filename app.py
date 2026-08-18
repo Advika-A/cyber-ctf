@@ -59,7 +59,7 @@ def crypto_challenge3():
             success = True
             message = "✓ Correct! You recovered the final intercepted message."
         else:
-            message = "✗ Incorrect. XOR the ciphertext using the provided key."
+            message = "✗ Incorrect!"
 
     return render_template(
         "crypto_challenge3.html",
@@ -75,9 +75,9 @@ def idor():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "").strip()
 
-        if username == "Nihaara" and password == "blackout":
+        if username == "Alice" and password == "very_secure_pwd":
             session["user_id"] = 1001
-            session["username"] = "Nihaara"
+            session["username"] = "Alice"
 
             return redirect("/idor/profile/1001")
 
@@ -90,15 +90,15 @@ def idor_profile(user_id):
 
     profiles = {
         1001: {
-            "name": "Nihaara",
+            "name": "Alice",
             "department": "Cybersecurity",
             "role": "Intern",
             "note": "Your assigned employee profile."
         },
-        1002: {
-            "name": "Kreesh",
+        1: {
+            "name": "Admin",
             "department": "Security Operations",
-            "role": "Analyst",
+            "role": "Manager",
             "note": "Internal investigation reference: RESTRICTED"
         }
     }
