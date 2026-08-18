@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <main class="container">
+
+        <p class="terminal">> INTERNAL EMPLOYEE PORTAL</p>
+
+        <h1>EMPLOYEE PROFILE</h1>
+
+        <section class="challenge">
+
+            <p class="challenge-label">
+                EMPLOYEE ID // {{ user_id }}
+            </p>
+
+            <h2>{{ profile.name }}</h2>
+
+            <p>
+                <strong>Department:</strong>
+                {{ profile.department }}
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                {{ profile.role }}
+            </p>
+
+            <div class="ciphertext">
+                {{ profile.note }}
+            </div>
+
+            <p class="hint">
+            <p class="hint">
+                {% if user_id == 1001 %}
+            <p class="hint">
+                You are currently viewing your own profile.
+                <br><br>
+                Something about the way this profile is accessed seems interesting.
+                Investigate the URL.
+            </p>
+            {% else %}
+
+            <p class="hint">
+                ⚠ UNAUTHORIZED PROFILE ACCESS DETECTED
+            </p>
+
+            <div class="result success">
+                FLAG RECOVERED: CYSCOM{idor_is_about_authorization}
+            </div>
+
+            <div class="credentials">
+
+                <p class="challenge-label">MISSION COMPLETE</p>
+
+                <h2>ACCESS CONTROL BYPASSED</h2>
+
+                <p>
+                    You were authenticated as Nihaara, but the application
+                    allowed you to access another user's profile simply by
+                    changing the profile ID in the URL.
+                </p>
+
+                <div class="credential-box">
+                    <p><strong>Vulnerability:</strong> IDOR</p>
+                    <p><strong>Lesson:</strong> Authentication does not guarantee authorization.</p>
+                </div>
+
+            </div>
+
+            <a href="/" class="next-button">
+                RETURN TO MISSIONS →
+            </a>
+
+            {% endif %}
+            </p>
+            </p>
+
+        </section>
+
+        <a href="/idor" class="back">
+            ← BACK TO MISSION
+        </a>
+
+        <p class="footer">
+            CYSCOM // SECURITY TRAINING SIMULATION
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

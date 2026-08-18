@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IDOR | Employee Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <main class="container">
+
+        <p class="terminal">> MISSION 02 // WEB SECURITY</p>
+
+        <h1>THE UNAUTHORIZED ACCESS</h1>
+
+        <p class="subtitle">
+            The credentials recovered from the intercepted communications
+            provide access to an internal employee portal.
+        </p>
+
+        <section class="challenge login-box">
+
+            <p class="challenge-label">SECURE EMPLOYEE PORTAL</p>
+
+            <h2>AUTHENTICATION REQUIRED</h2>
+
+            <p>
+                Enter the recovered employee credentials to continue.
+            </p>
+
+            <form method="POST">
+
+                <label>USERNAME</label>
+
+                <input type="text" name="username" placeholder="Enter username" autocomplete="off" required>
+
+                <label>PASSWORD</label>
+
+                <input type="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit">LOGIN →</button>
+
+            </form>
+
+            {% if message %}
+            <div class="result error">
+                {{ message }}
+            </div>
+            {% endif %}
+
+        </section>
+
+        <a href="/" class="back">← BACK TO MISSIONS</a>
+
+        <p class="footer">
+            CYSCOM // SECURITY TRAINING SIMULATION
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

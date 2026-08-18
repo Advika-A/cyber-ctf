@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crypto | Operation Blackout</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <main class="container">
+
+        <p class="terminal">> MISSION 01 // CRYPTO</p>
+
+        <h1>THE INTERCEPT</h1>
+
+        <p class="subtitle">
+            An intercepted transmission has been recovered.
+            The message doesn't appear to use sophisticated encryption.
+            Your task is to recover its contents.
+        </p>
+
+        <section class="challenge">
+
+            <p class="challenge-label">CHALLENGE 01</p>
+
+            <h2>ENCODED TRANSMISSION</h2>
+
+            <p>
+                The following message was found in an intercepted
+                communication:
+            </p>
+
+            <div class="ciphertext">
+                Q1lTQ09Ne2Jhc2U2NF9pc19qdXN0X2VuY29kaW5nfQ==
+            </div>
+
+            <p class="hint">
+                Hint: This isn't encryption. Look at the format of the message.
+            </p>
+
+            <form method="POST">
+
+                <input type="text" name="answer" placeholder="Enter the flag..." autocomplete="off" required>
+
+                <button type="submit">SUBMIT FLAG</button>
+
+            </form>
+
+            {% if message %}
+            <div class="result {% if success %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            {% if success %}
+            <a href="/crypto/challenge2" class="next-button">
+                NEXT CHALLENGE →
+            </a>
+            {% endif %}
+
+        </section>
+
+        <a href="/" class="back">← BACK TO MISSIONS</a>
+
+        <p class="footer">
+            CYSCOM // SECURITY TRAINING SIMULATION
+        </p>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

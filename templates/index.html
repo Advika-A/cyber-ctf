@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Blackout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+    <main class="container">
+
+        <p class="terminal">> SECURE CONNECTION ESTABLISHED_</p>
+
+        <h1>OPERATION BLACKOUT</h1>
+
+        <p class="subtitle">
+            A security incident has been detected.
+            Two suspicious systems require investigation.
+        </p>
+
+        <div class="missions">
+
+            <a href="/crypto" class="mission">
+                <div class="icon">🔐</div>
+                <h2>CRYPTO</h2>
+                <p>Investigate intercepted communications and recover the hidden messages.</p>
+                <span>ENTER MISSION →</span>
+            </a>
+
+            <a href="/idor" class="mission">
+                <div class="icon">🔎</div>
+                <h2>IDOR</h2>
+                <p>Investigate suspicious access to an organization's internal profiles.</p>
+                <span>ENTER MISSION →</span>
+            </a>
+
+        </div>
+
+        <p class="footer">CYSCOM // SECURITY TRAINING SIMULATION</p>
+
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</body>
+
+</html>
